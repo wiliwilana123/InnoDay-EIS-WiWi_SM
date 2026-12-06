@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IOU Exam Integrity System | EIS</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+:root{--navy:#102653;--navy2:#183c83;--blue:#2860d8;--blue2:#4b8bf2;--cyan:#3bb4d0;--ink:#202e45;--muted:#74829a;--line:#e3eaf3;--bg:#f3f6fb;--white:#fff;--green:#16865f;--greenbg:#e9f7f0;--amber:#b77918;--amberbg:#fff5df;--red:#c64b60;--redbg:#fff0f2;--shadow:0 16px 42px rgba(18,43,91,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.5 'DM Sans',sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+.top{height:72px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(145deg,#123978,#4e92f0);display:grid;place-items:center;color:#fff;font-size:20px;box-shadow:0 8px 18px #2456d82b}.brand b{font:800 16px Manrope;color:var(--navy)}.brand small{display:block;color:#8b99ad;font-size:9px;letter-spacing:1.2px}
+.topright{display:flex;align-items:center;gap:12px}.demo{background:var(--amberbg);color:var(--amber);border-radius:99px;padding:7px 11px;font-size:10px;font-weight:800}.role{border:1px solid var(--line);background:#fff;padding:9px 11px;border-radius:10px;color:#4a5a72;font-size:11px;font-weight:700}.avatar{height:35px;width:35px;border-radius:50%;background:#e9efff;color:var(--blue);display:grid;place-items:center;font-weight:800}
+.layout{display:grid;grid-template-columns:245px 1fr;min-height:calc(100vh - 72px)}aside{background:#fff;border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:72px;height:calc(100vh - 72px);overflow:auto}.label{font-size:9px;color:#9aa7ba;letter-spacing:1.3px;font-weight:800;padding:10px 11px 6px}.nav{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:11px;border:0;background:transparent;border-radius:10px;color:#61708a;font-weight:700;font-size:12px;margin:2px 0}.nav:hover,.nav.active{background:#edf2ff;color:var(--blue)}.nav span{width:21px;text-align:center;font-size:16px}.aside-note{margin:20px 7px;padding:13px;border-radius:12px;background:#f5f8fe;color:#728099;font-size:10px}.aside-note b{display:block;color:#284987;margin-bottom:4px}
+main{padding:26px 28px 54px;max-width:1600px;width:100%;margin:auto}.view{display:none;animation:fade .2s}.view.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:none}}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:18px}.eyebrow{font-size:9px;color:var(--blue);font-weight:800;letter-spacing:1.4px}.title{font:800 25px Manrope;color:var(--navy);margin:5px 0}.sub{color:var(--muted);font-size:12px;margin:0}.btn{border:0;border-radius:10px;padding:10px 14px;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}.primary{background:linear-gradient(135deg,var(--blue),var(--blue2));color:white;box-shadow:0 7px 18px #2456d82a}.soft{background:#edf2ff;color:var(--blue)}.outline{background:#fff;border:1px solid var(--line);color:#52627b}.warn{background:var(--amberbg);color:var(--amber)}.danger{background:var(--redbg);color:var(--red)}.success{background:var(--greenbg);color:var(--green)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 4px 16px #1b376b08}.cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.cardhead h3{font:800 14px Manrope;color:var(--navy);margin:0}.cardhead small{font-size:10px;color:#8996aa}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-bottom:15px}.stat .cap{font-size:10px;color:#8492a6;font-weight:700}.stat .num{font:800 26px Manrope;color:var(--navy);margin:6px 0 2px}.stat .hint{font-size:10px;color:#94a1b3}.symbol{float:right;width:34px;height:34px;border-radius:11px;background:#edf2ff;color:var(--blue);display:grid;place-items:center}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:15px;margin-bottom:15px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:15px}.badge{display:inline-flex;border-radius:99px;padding:5px 9px;font-size:9px;font-weight:800;white-space:nowrap}.bgreen{background:var(--greenbg);color:var(--green)}.bamber{background:var(--amberbg);color:var(--amber)}.bred{background:var(--redbg);color:var(--red)}.bblue{background:#edf2ff;color:var(--blue)}
+.tablewrap{overflow:auto}.table{width:100%;border-collapse:collapse;min-width:700px}.table th{text-align:left;padding:11px;background:#f5f7fb;color:#8190a6;font-size:9px;letter-spacing:.7px;text-transform:uppercase}.table td{padding:11px;border-bottom:1px solid #edf1f6;font-size:11px;color:#475770;vertical-align:middle}.table tr:hover td{background:#fbfcff}.name{font-weight:800;color:var(--navy)}.muted{color:#8a97aa;font-size:10px}
+.banner{background:linear-gradient(115deg,#112e70,#255acb);color:white;border-radius:16px;padding:18px 20px;margin-bottom:15px}.banner h2{font:800 17px Manrope;margin:0 0 5px}.banner p{font-size:11px;color:#dbe7ff;margin:0}
+.steps{display:flex;gap:8px;margin:15px 0}.step{flex:1;padding:10px 8px;border-radius:10px;background:#f1f4f9;color:#8794a8;text-align:center;font-size:10px;font-weight:800}.step.active{background:#eaf0ff;color:var(--blue)}.step.done{background:var(--greenbg);color:var(--green)}
+.qrwrap{display:grid;grid-template-columns:220px 1fr;gap:20px;align-items:center}.qr{height:190px;width:190px;background:#fff;border:9px solid #f0f4fa;border-radius:15px;display:grid;place-items:center;margin:auto;position:relative;overflow:hidden}.qr svg{width:158px;height:158px}.qrlabel{font-size:10px;color:#8794a8;text-align:center;margin-top:8px}.checklist{display:grid;gap:11px}.check{display:flex;gap:10px;align-items:center;padding:10px 12px;background:#f7f9fc;border-radius:10px}.check .tick{width:25px;height:25px;border-radius:8px;background:var(--greenbg);color:var(--green);display:grid;place-items:center;font-weight:900}.check b{display:block;font-size:11px;color:var(--navy)}.check small{display:block;color:#8996aa;font-size:9px}
+.incident-buttons{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.incident-buttons button{min-height:62px;border:1px solid var(--line);border-radius:12px;background:white;text-align:left;padding:10px 12px;color:#45556e;font-weight:800;font-size:11px}.incident-buttons button:hover{border-color:#b7caff;background:#f9fbff}.incident-buttons small{display:block;color:#8996aa;font-size:9px;font-weight:500;margin-top:3px}
+.center-code{font:800 26px Manrope;letter-spacing:4px;color:var(--navy);background:#f4f7fc;padding:14px;border-radius:12px;text-align:center}
+.progress{height:8px;background:#edf1f6;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#2860d8,#49b8d5);border-radius:99px}
+.metricrow{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metric{background:#f7f9fc;border-radius:12px;padding:13px}.metric b{display:block;font:800 20px Manrope;color:var(--navy)}.metric small{font-size:10px;color:#8492a6}
+.log{display:grid;gap:9px}.logitem{display:flex;gap:10px;align-items:flex-start;padding:10px;background:#f7f9fc;border-radius:10px}.logdot{width:9px;height:9px;border-radius:50%;background:var(--amber);margin-top:4px}.logitem b{display:block;font-size:10px;color:var(--navy)}.logitem small{display:block;font-size:9px;color:#8794a8;margin-top:2px}
+.notice{padding:12px 14px;border-radius:11px;background:#fff8e9;border:1px solid #f2e2bf;color:#7b5a25;font-size:10px;line-height:1.6;margin-top:12px}
+.field{display:block;font-size:10px;font-weight:800;color:#52627b;margin:10px 0 5px}.modalback{position:fixed;inset:0;background:#0b1d4088;z-index:100;display:none;align-items:center;justify-content:center;padding:18px}.modalback.show{display:flex}.modal{width:min(580px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:22px;box-shadow:var(--shadow)}.modal h2{font:800 19px Manrope;color:var(--navy);margin:0 0 5px}.modal p{font-size:11px;color:var(--muted)}.modal input,.modal select,.modal textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font-size:11px}.modalactions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
+.toast{position:fixed;right:20px;bottom:20px;z-index:150;background:#15336f;color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);font-size:11px;display:none;max-width:330px}.toast.show{display:block}
+@media(max-width:1050px){.layout{grid-template-columns:210px 1fr}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}}
+@media(max-width:720px){.top{padding:0 12px}.layout{display:block}aside{position:static;height:auto;display:flex;overflow:auto;padding:7px;border-right:0;border-bottom:1px solid var(--line)}.label,.aside-note{display:none}.nav{white-space:nowrap;width:auto}.nav span{display:none}main{padding:17px 12px}.head{flex-direction:column}.stats,.grid3,.metricrow{grid-template-columns:1fr}.qrwrap{grid-template-columns:1fr}.role{max-width:130px}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="brand"><div class="logo">◈</div><div><b>IOU Exam Integrity System</b><small>DIGITAL VERIFICATION & PROCTORING</small></div></div>
+ <div class="topright"><span class="demo">● DEMO / SIMULASI</span><select class="role" id="role"><option value="student">Mahasiswa</option><option value="proctor">Proctor</option><option value="staff">Staff / Pimpinan</option></select><div class="avatar" id="avatar">M</div></div>
+</header>
+<div class="layout">
+<aside>
+ <div class="label">EXAM WORKSPACE</div>
+ <button class="nav active" data-view="student"><span>▣</span>Verifikasi Mahasiswa</button>
+ <button class="nav" data-view="proctor"><span>▦</span>Dashboard Proctor</button>
+ <button class="nav" data-view="staff"><span>◫</span>Monitoring Staff</button>
+ <button class="nav" data-view="scores"><span>∑</span>Skor & Evaluasi</button>
+ <button class="nav" data-view="logs"><span>☷</span>Log Insiden</button>
+ <div class="aside-note"><b>Privasi dan transparansi</b>Lokasi hanya digunakan saat verifikasi ujian. Exception PIN dicatat. Tidak ada perekaman wajah, audio, atau video dalam prototype ini.</div>
+</aside>
+<main>
+<section class="view active" id="student">
+ <div class="head"><div><div class="eyebrow">STUDENT APP / EXAM CHECK-IN</div><h1 class="title">Verifikasi Kehadiran Ujian</h1><p class="sub">Pastikan Anda berada di exam center resmi dan memulai ujian sesuai jadwal.</p></div><span class="badge bblue">UJIAN TERJADWAL</span></div>
+ <div class="banner"><h2>Ujian Akhir Semester — Psikologi Positif</h2><p>06 Desember 2026 · 09.00–11.00 · Exam Center Jakarta Selatan</p></div>
+ <div class="card">
+  <div class="steps"><div class="step active" id="s1">1 · Scan proctor</div><div class="step" id="s2">2 · Verifikasi</div><div class="step" id="s3">3 · Mulai ujian</div></div>
+  <div class="qrwrap">
+   <div><div class="qr" id="qrstudent"><svg viewBox="0 0 160 160" aria-label="Ilustrasi QR code"><rect width="160" height="160" fill="white"/><g fill="#102653"><path d="M8 8h42v42H8zM16 16v26h26V16zM23 23h12v12H23zM110 8h42v42h-42zM118 16v26h26V16zM125 23h12v12h-12zM8 110h42v42H8zM16 118v26h26v-26zM23 125h12v12H23z"/></g><g id="qrnoise" fill="#102653"></g></svg></div><div class="qrlabel">Barcode dinamis proctor · token demo</div></div>
+   <div>
+    <div class="eyebrow">LANGKAH 01</div><h2 style="font:800 17px Manrope;color:var(--navy);margin:5px 0">Scan barcode milik proctor</h2>
+    <p class="sub">Minta proctor menampilkan barcode aktif pada dashboard. Jika pemindaian gagal, gunakan PIN cadangan yang diberikan proctor.</p>
+    <div class="center-code" id="token">EIS-4821</div><p class="muted" style="font-size:10px;text-align:center">Token berubah otomatis setiap 30 detik dalam simulasi.</p>
+    <div class="chips" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn primary" id="scanBtn">▦ Simulasikan Scan Barcode</button><button class="btn outline" id="pinBtn">Gunakan PIN proctor</button></div>
+   </div>
+  </div>
+  <div class="notice">Verifikasi memeriksa identitas mahasiswa, jadwal ujian, ID proctor, dan lokasi GPS. Lokasi hanya diperiksa saat check-in; hasil lokasi pada prototype ini disimulasikan.</div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <div class="cardhead"><h3>Status pemeriksaan</h3><span class="badge bamber" id="verifyBadge">Belum diverifikasi</span></div>
+  <div class="checklist" id="checks">
+   <div class="check"><span class="tick" style="background:#eef2f7;color:#8a97aa">•</span><div><b>Identitas mahasiswa</b><small>Menunggu verifikasi</small></div></div>
+   <div class="check"><span class="tick" style="background:#eef2f7;color:#8a97aa">•</span><div><b>Jadwal ujian</b><small>Menunggu verifikasi</small></div></div>
+   <div class="check"><span class="tick" style="background:#eef2f7;color:#8a97aa">•</span><div><b>ID proctor</b><small>Menunggu verifikasi</small></div></div>
+   <div class="check"><span class="tick" style="background:#eef2f7;color:#8a97aa">•</span><div><b>Lokasi GPS / geofence</b><small>Menunggu verifikasi</small></div></div>
+  </div>
+  <div style="margin-top:14px;display:flex;justify-content:flex-end"><button class="btn primary" id="startExam" disabled>Mulai Ujian →</button></div>
+  <div id="examStarted" class="notice" style="display:none;background:#eaf7f1;border-color:#cfe9dd;color:#176b50">Verifikasi berhasil. Simulasi ujian telah dimulai.</div>
+ </div>
+</section>
+
+<section class="view" id="proctor">
+ <div class="head"><div><div class="eyebrow">PROCTOR WORKSPACE / LIVE SESSION</div><h1 class="title">Dashboard Proctor</h1><p class="sub">Pantau status peserta, validasi kehadiran, dan catat kondisi selama ujian.</p></div><div><span class="badge bgreen">● Sesi aktif</span></div></div>
+ <div class="banner"><div style="display:flex;justify-content:space-between;gap:20px;align-items:center"><div><h2>Exam Center Jakarta Selatan</h2><p>Ujian Akhir Semester · Proctor: PR-028 · Ruang A</p></div><div style="text-align:center;background:#ffffff18;padding:10px 18px;border-radius:12px"><div style="font-size:9px;color:#dbe7ff">BARCODE DINAMIS</div><b id="proctorToken" style="font:800 20px Manrope;letter-spacing:2px">EIS-4821</b><small id="timer" style="display:block;color:#dbe7ff;font-size:9px">Berganti dalam 30 dtk</small></div></div></div>
+ <div class="stats">
+  <div class="card stat"><span class="symbol">♙</span><div class="cap">Peserta terdaftar</div><div class="num" id="pTotal">24</div><div class="hint">Sesi ujian ini</div></div>
+  <div class="card stat"><span class="symbol" style="background:var(--greenbg);color:var(--green)">✓</span><div class="cap">Terverifikasi</div><div class="num" id="pVerified">21</div><div class="hint">Barcode + GPS / PIN exception</div></div>
+  <div class="card stat"><span class="symbol" style="background:var(--amberbg);color:var(--amber)">!</span><div class="cap">Menunggu</div><div class="num" id="pPending">2</div><div class="hint">Perlu pemeriksaan</div></div>
+  <div class="card stat"><span class="symbol" style="background:var(--redbg);color:var(--red)">⚑</span><div class="cap">Exception</div><div class="num" id="pException">1</div><div class="hint">Perlu catatan manual</div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="cardhead"><h3>Status peserta</h3><small>Data peserta contoh</small></div><div class="tablewrap"><table class="table"><thead><tr><th>Mahasiswa</th><th>ID</th><th>Verifikasi</th><th>Lokasi</th><th>Metode</th></tr></thead><tbody id="participantRows"></tbody></table></div></div>
+  <div class="card"><div class="cardhead"><h3>Action button proctor</h3><small>Catat kejadian saat ujian</small></div><div class="incident-buttons"><button onclick="recordIncident('Warning')">⚠ Warning<small>Pengingat aturan ujian</small></button><button onclick="recordIncident('Suspicious activity')">◉ Suspicious activity<small>Aktivitas perlu ditinjau</small></button><button onclick="recordIncident('Technical issue')">⌁ Technical issue<small>Kendala teknis ujian</small></button><button onclick="recordIncident('Exam violation')">⚑ Exam violation<small>Dugaan pelanggaran ujian</small></button></div><div class="notice">Catatan insiden harus faktual, bertimestamp, dan ditinjau sesuai SOP. Tombol tidak otomatis menyimpulkan mahasiswa bersalah.</div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="cardhead"><h3>Log kejadian sesi</h3><small id="incidentCount">0 catatan baru</small></div><div class="log" id="incidentLog"><div class="muted">Belum ada catatan baru pada sesi demo.</div></div></div>
+  <div class="card"><div class="cardhead"><h3>Koneksi & sinkronisasi</h3><span class="badge bgreen" id="syncBadge">Online</span></div><p class="sub">Jika jaringan terputus, catatan dapat masuk antrean lokal dan disinkronkan kembali ketika koneksi pulih.</p><div class="metricrow"><div class="metric"><b id="queued">0</b><small>Antrean offline</small></div><div class="metric"><b id="synced">12</b><small>Tersinkron</small></div><div class="metric"><b id="pendingSync">0</b><small>Belum sinkron</small></div></div><div style="display:flex;gap:8px;margin-top:14px"><button class="btn outline" id="toggleNetwork">Simulasikan offline</button><button class="btn primary" id="syncNow">Sinkronkan antrean</button></div></div>
+ </div>
+</section>
+
+<section class="view" id="staff">
+ <div class="head"><div><div class="eyebrow">STAFF & LEADERSHIP / MONITORING</div><h1 class="title">Monitoring Integritas Ujian</h1><p class="sub">Ringkasan kepatuhan lokasi, pencatatan insiden, efisiensi rekap, dan kualitas proctor.</p></div><span class="badge bblue">3 exam center pilot</span></div>
+ <div class="stats">
+  <div class="card stat"><div class="cap">Sesi terverifikasi</div><div class="num">96%</div><div class="hint">Target pilot ≥95%</div></div>
+  <div class="card stat"><div class="cap">Insiden tercatat digital</div><div class="num">100%</div><div class="hint">Target pilot 100%</div></div>
+  <div class="card stat"><div class="cap">Efisiensi rekap</div><div class="num">−54%</div><div class="hint">Target penurunan ≥50%</div></div>
+  <div class="card stat"><div class="cap">Proctor aktif</div><div class="num">92%</div><div class="hint">Target adopsi ≥90%</div></div>
+ </div>
+ <div class="grid2">
+  <div class="card"><div class="cardhead"><h3>Student Integrity Score per exam center</h3><small>Skor contoh</small></div>
+   <div class="barlist">
+    <div class="barrow"><span>Jakarta Selatan</span><div class="progress"><i style="width:94%"></i></div><b>94</b></div>
+    <div class="barrow"><span>Bandung</span><div class="progress"><i style="width:91%;background:#39a980"></i></div><b>91</b></div>
+    <div class="barrow"><span>Yogyakarta</span><div class="progress"><i style="width:88%;background:#e4a43d"></i></div><b>88</b></div>
+   </div>
+  </div>
+  <div class="card"><div class="cardhead"><h3>Proctor Performance Score</h3><small>Skor contoh</small></div>
+   <div class="tablewrap"><table class="table"><thead><tr><th>Proctor</th><th>Center</th><th>Skor</th><th>Status</th></tr></thead><tbody><tr><td>PR-028</td><td>Jakarta Selatan</td><td><b>96</b></td><td><span class="badge bgreen">Baik</span></td></tr><tr><td>PR-031</td><td>Bandung</td><td><b>92</b></td><td><span class="badge bgreen">Baik</span></td></tr><tr><td>PR-044</td><td>Yogyakarta</td><td><b>84</b></td><td><span class="badge bamber">Perlu pembinaan</span></td></tr></tbody></table></div>
+  </div>
+ </div>
+ <div class="card"><div class="cardhead"><h3>Indikator target pilot</h3><small>Target dari Form Round 2</small></div><div class="tablewrap"><table class="table"><thead><tr><th>Indikator</th><th>Target</th><th>Contoh hasil</th><th>Status</th></tr></thead><tbody><tr><td>Kepatuhan lokasi & kehadiran</td><td>≥95%</td><td>96%</td><td><span class="badge bgreen">Tercapai (demo)</span></td></tr><tr><td>Pencatatan insiden digital</td><td>100%</td><td>100%</td><td><span class="badge bgreen">Tercapai (demo)</span></td></tr><tr><td>Waktu rekap per sesi</td><td>Turun ≥50%</td><td>Turun 54%</td><td><span class="badge bgreen">Tercapai (demo)</span></td></tr><tr><td>Adopsi proctor</td><td>≥90%</td><td>92%</td><td><span class="badge bgreen">Tercapai (demo)</span></td></tr></tbody></table></div><div class="notice">Angka pada halaman monitoring adalah data simulasi untuk menunjukkan bentuk dashboard. Bukan hasil pilot aktual.</div></div>
+</section>
+
+<section class="view" id="scores">
+ <div class="head"><div><div class="eyebrow">ANALYTICS / SCORING</div><h1 class="title">Skor Integritas & Kinerja Proctor</h1><p class="sub">Dua indikator evaluasi yang dihasilkan dari verifikasi dan catatan pelaksanaan ujian.</p></div></div>
+ <div class="grid2">
+  <div class="card"><div class="cardhead"><h3>Student Integrity Score</h3><span class="badge bblue">Per mahasiswa / sesi</span></div><p class="sub">Menggambarkan kelengkapan verifikasi dan catatan integritas selama sesi ujian. Bukan keputusan otomatis tentang pelanggaran.</p><div class="metricrow"><div class="metric"><b>100</b><small>Check-in valid</small></div><div class="metric"><b>0</b><small>Exception belum ditinjau</small></div><div class="metric"><b>94</b><small>Skor contoh</small></div></div><div class="notice">Rubrik final dan bobot Student Integrity Score ditetapkan Project Owner bersama unit terkait sebelum pilot. Skor pada layar ini adalah ilustrasi, bukan formula resmi.</div></div>
+  <div class="card"><div class="cardhead"><h3>Proctor Performance Score</h3><span class="badge bblue">Per proctor / sesi</span></div><p class="sub">Menggambarkan kelengkapan monitoring, ketepatan verifikasi, pencatatan insiden, dan penyelesaian laporan.</p><div class="metricrow"><div class="metric"><b>100%</b><small>Roster diperiksa</small></div><div class="metric"><b>4</b><small>Action buttons tersedia</small></div><div class="metric"><b>96</b><small>Skor contoh</small></div></div><div class="notice">Rubrik final Proctor Performance Score juga perlu disahkan. Jumlah insiden bukan ukuran tunggal kualitas proctor; pencatatan lengkap dan objektif lebih penting.</div></div>
+ </div>
+ <div class="card"><div class="cardhead"><h3>Komponen rubrik yang diusulkan untuk dibahas saat desain</h3><small>Belum ditetapkan sebagai bobot final</small></div><div class="grid3"><div class="metric"><b>Verifikasi</b><small>Ketepatan identitas, jadwal, barcode, dan lokasi</small></div><div class="metric"><b>Dokumentasi</b><small>Kelengkapan dan ketepatan waktu log insiden</small></div><div class="metric"><b>Pelaporan</b><small>Kelengkapan laporan dan penutupan exception</small></div></div></div>
+</section>
+
+<section class="view" id="logs">
+ <div class="head"><div><div class="eyebrow">AUDIT TRAIL / INCIDENT LOG</div><h1 class="title">Log Insiden Digital</h1><p class="sub">Semua catatan aksi proctor ditampilkan dengan waktu, jenis, dan catatan faktual.</p></div><button class="btn outline" id="exportLogs">⇩ Ekspor log CSV</button></div>
+ <div class="card"><div class="cardhead"><h3>Riwayat catatan sesi</h3><small>Data demo</small></div><div class="tablewrap"><table class="table"><thead><tr><th>Waktu</th><th>Jenis</th><th>Peserta</th><th>Catatan</th><th>Status</th></tr></thead><tbody id="allLogs"></tbody></table></div><div class="notice">Catatan insiden adalah informasi untuk ditinjau sesuai SOP. Sistem tidak menetapkan kesalahan atau sanksi secara otomatis.</div></div>
+</section>
+</main>
+</div>
+
+<div class="modalback" id="pinModal"><div class="modal"><h2>Verifikasi dengan PIN proctor</h2><p>Gunakan PIN cadangan yang diberikan langsung oleh proctor apabila barcode gagal dipindai. Penggunaan PIN akan dicatat sebagai exception.</p><label class="field">PIN proctor (demo: 482916)</label><input id="pinInput" inputmode="numeric" maxlength="6" placeholder="Masukkan 6 digit PIN"><div class="modalactions"><button class="btn outline" onclick="closeModal('pinModal')">Batal</button><button class="btn primary" id="verifyPin">Verifikasi PIN</button></div></div></div>
+<div class="modalback" id="incidentModal"><div class="modal"><h2 id="incidentTitle">Catat insiden</h2><p>Pilih peserta terkait dan tuliskan fakta yang diamati. Hindari kesimpulan atau penilaian yang belum diverifikasi.</p><label class="field">Peserta</label><select id="incidentStudent"><option>Nadia Rahma — IOU-2041</option><option>Rizal Pratama — IOU-2042</option><option>Aisyah Putri — IOU-2043</option><option>Hendra Wijaya — IOU-2044</option></select><label class="field">Catatan faktual</label><textarea id="incidentNote" rows="3" placeholder="Contoh: peserta meminta bantuan karena halaman ujian tidak dapat dimuat..."></textarea><div class="modalactions"><button class="btn outline" onclick="closeModal('incidentModal')">Batal</button><button class="btn primary" id="saveIncident">Simpan catatan</button></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const participants=[
+ {name:'Nadia Rahma',id:'IOU-2041',status:'Terverifikasi',loc:'Dalam geofence',method:'Barcode + GPS'},
+ {name:'Rizal Pratama',id:'IOU-2042',status:'Terverifikasi',loc:'Dalam geofence',method:'Barcode + GPS'},
+ {name:'Aisyah Putri',id:'IOU-2043',status:'Menunggu',loc:'Belum dicek',method:'—'},
+ {name:'Hendra Wijaya',id:'IOU-2044',status:'Exception PIN',loc:'Ditinjau proctor',method:'PIN fallback'},
+ {name:'Dewi Lestari',id:'IOU-2045',status:'Terverifikasi',loc:'Dalam geofence',method:'Barcode + GPS'}
+];
+let incidents=[], currentIncident='', online=true, queue=0, synced=12, seconds=30, tokenNo=4821, verified=false;
+const navs=[...document.querySelectorAll('.nav')],views=[...document.querySelectorAll('.view')];
+function go(id){views.forEach(v=>v.classList.toggle('active',v.id===id));navs.forEach(n=>n.classList.toggle('active',n.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});}
+navs.forEach(n=>n.onclick=()=>go(n.dataset.view));
+function toast(m){let t=document.getElementById('toast');t.textContent=m;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+function closeModal(id){document.getElementById(id).classList.remove('show')}
+['pinModal','incidentModal'].forEach(id=>document.getElementById(id).addEventListener('click',e=>{if(e.target.id===id)closeModal(id)}));
+function setRole(role){document.getElementById('avatar').textContent=role==='student'?'M':role==='proctor'?'P':'S';let target=role==='student'?'student':role==='proctor'?'proctor':'staff';go(target);}
+document.getElementById('role').onchange=e=>setRole(e.target.value);
+function refreshToken(){tokenNo=1000+Math.floor(Math.random()*8999);let t='EIS-'+tokenNo;document.getElementById('token').textContent=t;document.getElementById('proctorToken').textContent=t;seconds=30;}
+setInterval(()=>{seconds--;document.getElementById('timer').textContent='Berganti dalam '+seconds+' dtk';if(seconds<=0)refreshToken();},1000);
+function qrNoise(){let g=document.getElementById('qrnoise');let str='';for(let y=0;y<13;y++)for(let x=0;x<13;x++){if(Math.random()>.52){let xx=8+x*11,yy=8+y*11;if((xx<57&&yy<57)||(xx>102&&yy<57)||(xx<57&&yy>102))continue;str+=`<rect x="${xx}" y="${yy}" width="8" height="8"/>`;}}g.innerHTML=str;}qrNoise();
+function verify(method){
+ const checks=[['Identitas mahasiswa','Nadia Rahma · IOU-2041'],['Jadwal ujian','Sesuai jadwal 09.00–11.00'],['ID proctor','PR-028 · Exam Center Jakarta Selatan'],['Lokasi GPS / geofence','Dalam radius lokasi yang dikalibrasi']];
+ document.getElementById('checks').innerHTML=checks.map(([a,b])=>`<div class="check"><span class="tick">✓</span><div><b>${a}</b><small>${b}</small></div></div>`).join('');
+ document.getElementById('verifyBadge').className='badge bgreen';document.getElementById('verifyBadge').textContent=method==='PIN'?'Terverifikasi · Exception PIN':'Terverifikasi';
+ document.getElementById('startExam').disabled=false;document.getElementById('startExam').classList.add('primary');verified=true;
+ ['s1','s2'].forEach(id=>{document.getElementById(id).className='step done'});document.getElementById('s3').className='step active';
+ let p=participants.find(x=>x.id==='IOU-2041');if(p){p.status='Terverifikasi';p.loc='Dalam geofence';p.method=method==='PIN'?'PIN fallback':'Barcode + GPS';}
+ renderParticipants();toast(method==='PIN'?'Verifikasi PIN berhasil; exception tercatat dalam log.':'Barcode dan GPS berhasil diverifikasi dalam simulasi.');
+}
+document.getElementById('scanBtn').onclick=()=>verify('QR');
+document.getElementById('pinBtn').onclick=()=>document.getElementById('pinModal').classList.add('show');
+document.getElementById('verifyPin').onclick=()=>{if(document.getElementById('pinInput').value!=='482916'){toast('PIN tidak sesuai. Periksa kembali dengan proctor.');return;}closeModal('pinModal');verify('PIN');};
+document.getElementById('startExam').onclick=()=>{if(!verified)return;document.getElementById('examStarted').style.display='block';document.getElementById('s3').className='step done';toast('Ujian dimulai dalam simulasi prototype.');};
+function renderParticipants(){document.getElementById('participantRows').innerHTML=participants.map(p=>`<tr><td><b class="name">${p.name}</b></td><td>${p.id}</td><td><span class="badge ${p.status==='Terverifikasi'?'bgreen':p.status==='Exception PIN'?'bamber':'bred'}">${p.status}</span></td><td>${p.loc}</td><td>${p.method}</td></tr>`).join('');let v=participants.filter(p=>p.status!=='Menunggu').length;document.getElementById('pVerified').textContent=21+(v-4);document.getElementById('pPending').textContent=Math.max(0,2-(v-4));document.getElementById('pException').textContent=participants.filter(p=>p.status==='Exception PIN').length;}
+function recordIncident(type){currentIncident=type;document.getElementById('incidentTitle').textContent='Catat: '+type;document.getElementById('incidentNote').value='';document.getElementById('incidentModal').classList.add('show');}
+document.getElementById('saveIncident').onclick=()=>{let person=document.getElementById('incidentStudent').value,note=document.getElementById('incidentNote').value.trim();if(!note){toast('Isi catatan faktual sebelum menyimpan.');return;}let item={time:new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}),type:currentIncident,person,note,status:'Perlu ditinjau'};incidents.unshift(item);if(online)synced++;else queue++;closeModal('incidentModal');renderLogs();renderSync();toast(online?'Catatan insiden tersimpan pada log demo.':'Catatan masuk antrean offline.');};
+function renderLogs(){document.getElementById('incidentCount').textContent=incidents.length+' catatan baru';document.getElementById('incidentLog').innerHTML=incidents.length?incidents.slice(0,5).map(i=>`<div class="logitem"><span class="logdot"></span><div><b>${i.type} · ${i.person}</b><small>${i.time} · ${i.note}</small></div></div>`).join(''):'<div class="muted">Belum ada catatan baru pada sesi demo.</div>';document.getElementById('allLogs').innerHTML=incidents.map(i=>`<tr><td>${i.time}</td><td><b>${i.type}</b></td><td>${i.person}</td><td>${i.note}</td><td><span class="badge bamber">${i.status}</span></td></tr>`).join('')||'<tr><td colspan="5">Belum ada catatan baru.</td></tr>';}
+function renderSync(){document.getElementById('queued').textContent=queue;document.getElementById('synced').textContent=synced;document.getElementById('pendingSync').textContent=queue;document.getElementById('syncBadge').textContent=online?'Online':'Offline';document.getElementById('syncBadge').className='badge '+(online?'bgreen':'bamber');document.getElementById('toggleNetwork').textContent=online?'Simulasikan offline':'Pulihkan koneksi';}
+document.getElementById('toggleNetwork').onclick=()=>{online=!online;renderSync();toast(online?'Koneksi pulih. Antrean siap disinkronkan.':'Mode offline aktif. Catatan baru akan masuk antrean.');};
+document.getElementById('syncNow').onclick=()=>{if(!online){toast('Belum dapat sinkron: koneksi masih offline.');return;}synced+=queue;queue=0;renderSync();toast('Antrean berhasil disinkronkan dalam simulasi.');};
+document.getElementById('exportLogs').onclick=()=>{let rows=[['Waktu','Jenis','Peserta','Catatan','Status'],...incidents.map(i=>[i.time,i.type,i.person,i.note,i.status])];let csv=rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='eis-incident-log-demo.csv';a.click();URL.revokeObjectURL(a.href);};
+renderParticipants();renderLogs();renderSync();
+</script>
+</body>
+</html>
